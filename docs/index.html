@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0f12">
+<meta name="description" content="Play and record a stereo physical modeling synthesizer made from resonating glass, metal and string.">
+<title>Vitreous · Physical Modeling Synthesizer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+ <div class="brand">
+   <svg viewBox="0 0 48 42" fill="none" stroke="currentColor" stroke-width="3.25" stroke-linecap="round" aria-hidden="true"><path d="M2 15 12 34M8 9l14 27M15 7l11 21M22 5l8 15M29 5l5 8M22 36 39 5M30 35l15-27"/></svg>
+   <h1>VITREOUS</h1>
+ </div>
+ <nav aria-label="Sound presets">
+   <div class="bank">
+    <button aria-label="Previous preset" id="prev" data-icon="left"></button>
+    <button id="choose" aria-label="Browse presets"><span id="patchName">Crystal Bloom</span><i data-icon="down"></i></button>
+    <button aria-label="Next preset" id="next" data-icon="right"></button>
+   </div>
+   <button class="iconBtn" id="dice" data-icon="dice" aria-label="Randomize sound"></button>
+   <button class="iconBtn" id="save" data-icon="save" aria-label="Save preset"></button>
+ </nav>
+ <div class="transport">
+   <button class="capsule play" id="demo"><i data-icon="play"></i><span>Play demo</span></button>
+   <button class="capsule" id="record" aria-label="Record a stereo WAV"><b></b><span>Record</span></button>
+   <button id="help" aria-label="Guide, MIDI and offline download" data-icon="help"></button>
+ </div>
+</header>
+<section id="materials" aria-label="Resonator mixer"></section>
+<section class="console">
+ <div class="strip">
+   <div id="tabs" role="tablist" aria-label="Synthesis controls">
+     <button data-tab="model" role="tab" aria-selected="true"><i data-icon="tune"></i>Model</button>
+     <button data-tab="layers" role="tab"><i data-icon="layers"></i>Layers</button>
+     <button data-tab="effects" role="tab"><i data-icon="wave"></i>Effects</button>
+     <button data-tab="arp" role="tab"><i data-icon="arp"></i>Arp<i class="arpLamp"></i></button>
+   </div>
+   <div class="out">
+     <button id="midi"><i data-icon="midi"></i><span>MIDI</span></button>
+     <div class="meter" aria-label="Stereo peak meter"><div><b></b></div><div><b></b></div></div>
+     <button aria-label="Mute output" id="mute" data-icon="volume"></button>
+     <input type="range" id="volume" aria-label="Master volume" value="82" min="0" max="110">
+   </div>
+ </div>
+ <div id="editor" role="tabpanel"></div>
+</section>
+<section class="manual" aria-label="Play keyboard">
+ <div class="oct">
+   <div class="legend">Octave</div>
+   <div class="transpose"><button aria-label="Octave down" data-icon="minus" id="lower"></button><output id="octave">0</output><button aria-label="Octave up" data-icon="plus" id="raise"></button></div>
+   <button id="sustain" aria-pressed="false"><span></span>Sustain</button>
+ </div>
+ <div id="piano"></div>
+</section>
+</main>
+<dialog id="modal"><div class="modal-head"><h2></h2><button aria-label="Close" id="close" data-icon="x"></button></div><div id="dialogBody"></div></dialog>
+<input type="file" id="impulse" accept=".wav,.aif,.aiff,.mp3,.flac,.ogg,audio/*" hidden>
+<input type="file" id="patchFile" accept=".json" hidden>
+<div id="notice" role="status"></div>
+<script src="engine.js"></script>
+<script src="patches.js"></script>
+<script src="app.js"></script>
+</body></html>
